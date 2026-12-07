@@ -13,6 +13,51 @@ Need webhook / email alerts, a deeper Docker firewall audit, or JSON output? Tha
 - Cron checks are heuristics (redirects to `/dev/null`, missing `PATH`, non-executable scripts). They cannot see whether a job actually failed last night.
 - Flags: `--skip`, `--cert`, `--certs-file`, `--socket`, `--demo`, `--timeout`, `--version`, plus warn/fail thresholds for certs and disk. After `pip install`, use `homelab-doctor` in place of `python3 homelab_doctor.py`.
 
+## Demo
+
+![Real terminal output of homelab-doctor-lite — offline demo, recorded 7 Dec 2026 (Europe/Rome), exit code 1.](docs/demo-output.svg)
+
+Recorded 7 Dec 2026 (Europe/Rome) on this box; real command and output, no simulated results.
+
+```console
+$ python3 homelab_doctor.py --demo
+homelab-doctor 0.1.1: demo (sample data, no Docker, no network, nothing changed)
+
+Images
+  WARN   gitea        gitea/gitea:1.21.0  newer tag 1.21.3
+  WARN   redis-cache  redis:7.2-alpine    new digest for :7.2-alpine (b2b2b2b2b2b2 -> d4d4d4d4d4d4); newer tag 7.4-alpine
+  OK     traefik      traefik:v2.10.4     digest matches :v2.10.4
+  SKIP   my-app       my-app:dev          no registry digest locally (built or loaded locally?)
+
+Ports
+  FAIL   docker:postgres  0.0.0.0:5432/tcp    published on all interfaces; UFW is active (Docker often bypasses the host firewall)
+  WARN   sshd             0.0.0.0:22/tcp      listening on all interfaces
+  OK     docker:gitea     127.0.0.1:3000/tcp  published on loopback only
+  OK     caddy            127.0.0.1:8080/tcp  loopback only
+
+Certificates
+  OK     vault.lab.example    vault.lab.example:443    expires in 80 days (2027-02-08)
+  WARN   blog.lab.example     blog.lab.example:443     expires in 12 days (2026-12-02)
+  FAIL   expired.lab.example  expired.lab.example:443  expired 4 days ago (2026-11-16)
+
+Cron
+  OK     /etc/crontab        0 6 * * * /usr/bin/apt-get update -qq     no silent-fail signs
+  FAIL   /etc/cron.d/backup  0 3 * * * /opt/backup.sh >/dev/null 2>&1  stdout and stderr go to /dev/null, no alert in the command
+  WARN   user crontab        0 4 * * * backup.sh                       no PATH in this crontab, command is not an absolute path
+  FAIL   /etc/cron.d/sync    0 5 * * * /usr/local/bin/sync.sh          script is not executable: /usr/local/bin/sync.sh
+
+Disk
+  FAIL   /       /                93% used (93.0G of 100.0G, fstype ext4) — over the 90% fail threshold
+  OK     /boot   /boot            40% used (419.8M of 1.0G, fstype ext4)
+  WARN   /var    /var             84% used (42.0G of 50.0G, fstype ext4) — over the 80% warn threshold
+  WARN   docker  /var/lib/docker  81% of the filesystem holding /var/lib/docker (8.0G layers, 6.1G images, 1.4G volumes, 800.0M build cache) — over the 80% warn threshold
+
+5 check(s), 12 finding(s): 5 FAIL, 7 WARN, 6 OK, 1 skipped, 0 could not be checked.
+Read-only: nothing was changed on this host.
+```
+
+Exit code `1`.
+
 ## Install
 
 ```bash
@@ -123,7 +168,9 @@ Scheduling is up to you (cron, a systemd timer). This tool does not send any ale
 - The cron check is a heuristic. It cannot tell you whether last night's job actually failed.
 - It checks one local host. It does not talk to private registries, and it does not replace a monitoring stack.
 
-## Go further
+## Lite vs Pro
+
+There is no paid “Homelab Doctor Pro”. The table below maps each check in this free tool to the matching full PyForge tool (features verified from the live product descriptions).
 
 Each check has a matching full PyForge tool if you want alerts or a deeper audit. One-time payment, yours to keep. No subscription. None of these links go to a checkout page.
 
@@ -135,7 +182,7 @@ Each check has a matching full PyForge tool if you want alerts or a deeper audit
 | Cron | [CronPulse](https://py-forge.com/products/cronpulse-cli?utm_source=github&utm_medium=readme&utm_campaign=homelab-doctor-lite) | Wraps a job, detects missed runs, alerts, small dashboard |
 | Disk | [DiskSweep](https://py-forge.com/products/disksweep?utm_source=github&utm_medium=readme&utm_campaign=homelab-doctor-lite) | Finds what is using the disk and helps clean it up safely |
 
-Or get every PyForge tool, current and future, with the [All-Access Pass](https://py-forge.com/pass?utm_source=github&utm_medium=readme&utm_campaign=homelab-doctor-lite) ($99, one payment).
+Or get all 51 current PyForge tools and future ones with the [All-Access Pass](https://py-forge.com/pass?utm_source=github&utm_medium=readme&utm_campaign=homelab-doctor-lite) ($99, one payment).
 
 ## Tests
 

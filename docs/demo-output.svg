@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="812" height="766" viewBox="0 0 812 766" role="img" aria-label="homelab-doctor-lite — offline demo">
+  <title>homelab-doctor-lite — offline demo</title>
+  <defs>
+    <style><![CDATA[
+      text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 13px; }
+      .prompt { fill: #3dd68c; }
+      .cmd { fill: #f8f8f2; }
+      .out { fill: #d6d6d6; }
+      .exit { fill: #8be9fd; }
+      .title { fill: #a0a0a0; font-size: 11px; }
+    ]]></style>
+  </defs>
+  <rect width="100%" height="100%" rx="8" fill="#1e1e1e"/>
+  <circle cx="16" cy="12" r="5" fill="#ff5f56"/>
+  <circle cx="34" cy="12" r="5" fill="#ffbd2e"/>
+  <circle cx="52" cy="12" r="5" fill="#27c93f"/>
+  <text x="70" y="16" class="title">homelab-doctor-lite — offline demo</text>
+  <text x="16" y="46" class="prompt">$ </text><text x="31.6" y="46" class="cmd">python3 homelab_doctor.py --demo</text>
+<text x="16" y="66" class="out">homelab-doctor 0.1.1: demo (sample data, no Docker, no network, nothing changed)</text>
+<text x="16" y="86" class="out"></text>
+<text x="16" y="106" class="out">Images</text>
+<text x="16" y="126" class="out">  WARN   gitea        gitea/gitea:1.21.0  newer tag 1.21.3</text>
+<text x="16" y="146" class="out">  WARN   redis-cache  redis:7.2-alpine    new digest for :7.2-alpine (b2b2b2b2b2b2 -&gt; d4d4d4d4d4d4)…</text>
+<text x="16" y="166" class="out">  OK     traefik      traefik:v2.10.4     digest matches :v2.10.4</text>
+<text x="16" y="186" class="out">  SKIP   my-app       my-app:dev          no registry digest locally (built or loaded locally?)</text>
+<text x="16" y="206" class="out"></text>
+<text x="16" y="226" class="out">Ports</text>
+<text x="16" y="246" class="out">  FAIL   docker:postgres  0.0.0.0:5432/tcp    published on all interfaces; UFW is active (Docker of…</text>
+<text x="16" y="266" class="out">  WARN   sshd             0.0.0.0:22/tcp      listening on all interfaces</text>
+<text x="16" y="286" class="out">  OK     docker:gitea     127.0.0.1:3000/tcp  published on loopback only</text>
+<text x="16" y="306" class="out">  OK     caddy            127.0.0.1:8080/tcp  loopback only</text>
+<text x="16" y="326" class="out"></text>
+<text x="16" y="346" class="out">Certificates</text>
+<text x="16" y="366" class="out">  OK     vault.lab.example    vault.lab.example:443    expires in 80 days (2027-02-08)</text>
+<text x="16" y="386" class="out">  WARN   blog.lab.example     blog.lab.example:443     expires in 12 days (2026-12-02)</text>
+<text x="16" y="406" class="out">  FAIL   expired.lab.example  expired.lab.example:443  expired 4 days ago (2026-11-16)</text>
+<text x="16" y="426" class="out"></text>
+<text x="16" y="446" class="out">Cron</text>
+<text x="16" y="466" class="out">  OK     /etc/crontab        0 6 * * * /usr/bin/apt-get update -qq     no silent-fail signs</text>
+<text x="16" y="486" class="out">  FAIL   /etc/cron.d/backup  0 3 * * * /opt/backup.sh &gt;/dev/null 2&gt;&amp;1  stdout and stderr go to /dev…</text>
+<text x="16" y="506" class="out">  WARN   user crontab        0 4 * * * backup.sh                       no PATH in this crontab, com…</text>
+<text x="16" y="526" class="out">  FAIL   /etc/cron.d/sync    0 5 * * * /usr/local/bin/sync.sh          script is not executable: /u…</text>
+<text x="16" y="546" class="out"></text>
+<text x="16" y="566" class="out">Disk</text>
+<text x="16" y="586" class="out">  FAIL   /       /                93% used (93.0G of 100.0G, fstype ext4) — over the 90% fail thres…</text>
+<text x="16" y="606" class="out">  OK     /boot   /boot            40% used (419.8M of 1.0G, fstype ext4)</text>
+<text x="16" y="626" class="out">  WARN   /var    /var             84% used (42.0G of 50.0G, fstype ext4) — over the 80% warn thresh…</text>
+<text x="16" y="646" class="out">  WARN   docker  /var/lib/docker  81% of the filesystem holding /var/lib/docker (8.0G layers, 6.1G …</text>
+<text x="16" y="666" class="out"></text>
+<text x="16" y="686" class="out">5 check(s), 12 finding(s): 5 FAIL, 7 WARN, 6 OK, 1 skipped, 0 could not be checked.</text>
+<text x="16" y="706" class="out">Read-only: nothing was changed on this host.</text>
+<text x="16" y="726" class="exit">[exit 1]</text>
+</svg>
