@@ -68,7 +68,7 @@ homelab-doctor --help
 Or download the single file (Python 3.9+, standard library only, no extra packages):
 
 ```bash
-curl -fsSLO https://raw.githubusercontent.com/alessio1999xx-debug/homelab-doctor-lite/main/homelab_doctor.py
+curl -fsSLO https://raw.githubusercontent.com/pyforge-dev/homelab-doctor-lite/main/homelab_doctor.py
 python3 homelab_doctor.py --help
 ```
 
@@ -194,14 +194,14 @@ The tests are offline: canned registry answers, sample `ss` output, fixed certif
 
 ## More free tools from the same author
 
-- [agentconfig-audit-lite](https://github.com/alessio1999xx-debug/agentconfig-audit-lite) — Audit MCP config for secrets: plaintext tokens and unpinned npx/uvx servers in `.mcp.json` and `CLAUDE.md`.
-- [agenttrail-scrub-lite](https://github.com/alessio1999xx-debug/agenttrail-scrub-lite) — Claude Code secret scanner: find API keys and tokens leaked in AI agent transcripts.
-- [cronpulse-lite](https://github.com/alessio1999xx-debug/cronpulse-lite) — Cron job monitoring in one Python file: alerts to Slack/Discord/webhook on failure or hang.
-- [depcooldown-lite](https://github.com/alessio1999xx-debug/depcooldown-lite) — Dependency cooldown check: fail CI when a pinned PyPI or npm package is newer than N days.
-- [imagenudge-lite](https://github.com/alessio1999xx-debug/imagenudge-lite) — Docker image update checker: find running containers with a newer image (digest or tag).
-- [pthguard-lite](https://github.com/alessio1999xx-debug/pthguard-lite) — Scan Python site-packages for malicious `.pth` files and startup backdoors.
-- [pulseping-lite](https://github.com/alessio1999xx-debug/pulseping-lite) — Check SSL certificate expiry and URL/port uptime from cron.
-- [secenv-lite](https://github.com/alessio1999xx-debug/secenv-lite) — Find `.env` files committed to git or missing from `.gitignore`, plus obvious API keys inside.
+- [agentconfig-audit-lite](https://github.com/pyforge-dev/agentconfig-audit-lite) — Audit MCP config for secrets: plaintext tokens and unpinned npx/uvx servers in `.mcp.json` and `CLAUDE.md`.
+- [agenttrail-scrub-lite](https://github.com/pyforge-dev/agenttrail-scrub-lite) — Claude Code secret scanner: find API keys and tokens leaked in AI agent transcripts.
+- [cronpulse-lite](https://github.com/pyforge-dev/cronpulse-lite) — Cron job monitoring in one Python file: alerts to Slack/Discord/webhook on failure or hang.
+- [depcooldown-lite](https://github.com/pyforge-dev/depcooldown-lite) — Dependency cooldown check: fail CI when a pinned PyPI or npm package is newer than N days.
+- [imagenudge-lite](https://github.com/pyforge-dev/imagenudge-lite) — Docker image update checker: find running containers with a newer image (digest or tag).
+- [pthguard-lite](https://github.com/pyforge-dev/pthguard-lite) — Scan Python site-packages for malicious `.pth` files and startup backdoors.
+- [pulseping-lite](https://github.com/pyforge-dev/pulseping-lite) — Check SSL certificate expiry and URL/port uptime from cron.
+- [secenv-lite](https://github.com/pyforge-dev/secenv-lite) — Find `.env` files committed to git or missing from `.gitignore`, plus obvious API keys inside.
 
 ## License
 
